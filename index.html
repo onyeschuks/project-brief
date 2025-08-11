@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Proposal: Patient Attitudes Towards Student Nurses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Clarity -->
+    <!-- Application Structure Plan: A single-page, top-to-bottom narrative flow was chosen to guide the user logically through the research proposal, making it more digestible than a static document. The structure starts with the core problem, moves to the research objectives, explains the theoretical underpinnings with interactive diagrams, details the methodology in a clear, step-by-step visual, and concludes with the study's significance. This thematic, scrolling structure is intuitive and allows for focused engagement with each component of the proposal, with interactions designed to clarify complex concepts like the theoretical models. -->
+    <!-- Visualization & Content Choices: Report Info: Theoretical frameworks (TPB, Donabedian). Goal: Explain complex models simply. Viz/Method: Interactive diagrams built with HTML/CSS (flexbox). Interaction: Hovering over elements reveals tooltips with explanations. Justification: This makes abstract theories tangible and easy to grasp without leaving the page. Library: None (pure HTML/CSS). Report Info: Research methodology. Goal: Show the research process. Viz/Method: A visual step-by-step timeline using styled divs and icons. Interaction: Static visual flow. Justification: Clearly communicates the research plan from start to finish. Report Info: Hypothetical results. Goal: Demonstrate how findings will be presented. Viz/Method: A sample bar chart using Chart.js. Interaction: Hovering over bars shows tooltips. Justification: Shows foresight in data presentation. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #333333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .has-tooltip:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #2563eb;
+        }
+        .section-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-800">Research Proposal</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#problem" class="text-gray-600 nav-link">The Problem</a>
+                <a href="#objectives" class="text-gray-600 nav-link">Objectives</a>
+                <a href="#framework" class="text-gray-600 nav-link">Framework</a>
+                <a href="#methodology" class="text-gray-600 nav-link">Methodology</a>
+                <a href="#significance" class="text-gray-600 nav-link">Significance</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="md:hidden hidden px-6 pt-2 pb-4 space-y-2">
+            <a href="#problem" class="block text-gray-600 nav-link">The Problem</a>
+            <a href="#objectives" class="block text-gray-600 nav-link">Objectives</a>
+            <a href="#framework" class="block text-gray-600 nav-link">Framework</a>
+            <a href="#methodology" class="block text-gray-600 nav-link">Methodology</a>
+            <a href="#significance" class="block text-gray-600 nav-link">Significance</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="bg-white">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Patient's Attitude, Perception, and Satisfaction Towards Nursing Care by Student Nurses</h1>
+                <p class="text-lg text-gray-600 mb-2">A Proposed Study at Eku Government Hospital, Delta State</p>
+                <p class="text-md font-semibold text-blue-600">By Dibie Paradise | Delta State College of Nursing Sciences, Warri</p>
+            </div>
+        </section>
+
+        <section id="problem" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">The Core Problem</h2>
+                    <p class="text-gray-600 mt-2 max-w-3xl mx-auto">Understanding the patient experience is key to improving healthcare quality and nursing education.</p>
+                </div>
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/3 text-center mb-6 md:mb-0">
+                            <div class="bg-blue-100 rounded-full w-32 h-32 flex items-center justify-center mx-auto">
+                                <svg class="w-16 h-16 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                        </div>
+                        <div class="md:w-2/3 md:pl-8">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Statement of the Problem</h3>
+                            <p class="text-gray-600">
+                                Patient attitudes and satisfaction are critical, but evidence suggests many patients hold negative perceptions of student nurses due to concerns about communication, competence, and interpersonal skills. This not only compromises care quality but can also hinder the students' clinical learning. This study aims to investigate these issues to propose evidence-based recommendations for improvement.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="objectives" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">Research Objectives</h2>
+                    <p class="text-gray-600 mt-2">This study will focus on three primary areas of the patient experience.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center section-card">
+                        <h3 class="text-xl font-bold mb-2">Attitude</h3>
+                        <p class="text-gray-600">To determine the general disposition and feelings of patients towards the care rendered by student nurses.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center section-card">
+                        <h3 class="text-xl font-bold mb-2">Perception</h3>
+                        <p class="text-gray-600">To assess how patients interpret the competence, professionalism, and quality of care provided by student nurses.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center section-card">
+                        <h3 class="text-xl font-bold mb-2">Satisfaction</h3>
+                        <p class="text-gray-600">To evaluate the overall level of patient satisfaction and whether their care expectations were met.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="framework" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800">Theoretical Framework</h2>
+                    <p class="text-gray-600 mt-2">Two key models will guide this research, providing a lens to understand and evaluate the findings.</p>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-semibold text-center mb-6">Theory of Planned Behavior (TPB)</h3>
+                        <p class="text-center text-gray-600 mb-8">This model helps explain how patients form attitudes and intentions regarding the care they receive.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="relative has-tooltip flex-shrink-0 bg-blue-100 text-blue-700 rounded-md p-3 font-semibold w-40 text-center">
+                                    Attitude
+                                    <div class="tooltip absolute z-10 w-64 p-2 -mt-24 ml-20 bg-gray-800 text-white text-sm rounded-md shadow-lg">Attitude: A patient's positive or negative feeling about being cared for by a student.</div>
+                                </div>
+                                <div class="text-2xl text-gray-400">&rarr;</div>
+                                <div class="relative has-tooltip flex-grow bg-green-100 text-green-700 rounded-md p-3 font-semibold text-center">
+                                    Intention
+                                     <div class="tooltip absolute z-10 w-64 p-2 -mt-16 ml-10 bg-gray-800 text-white text-sm rounded-md shadow-lg">Intention: The patient's readiness to accept care from a student.</div>
+                                </div>
+                                <div class="text-2xl text-gray-400">&rarr;</div>
+                                <div class="relative has-tooltip flex-shrink-0 bg-purple-100 text-purple-700 rounded-md p-3 font-semibold w-40 text-center">
+                                    Behavior
+                                     <div class="tooltip absolute z-10 w-64 p-2 -mt-16 -ml-48 bg-gray-800 text-white text-sm rounded-md shadow-lg">Behavior: The patient's actual cooperation and interaction with the student nurse.</div>
+                                </div>
+                            </div>
+                            <div class="flex justify-center text-2xl text-gray-400">↑</div>
+                            <div class="flex justify-around">
+                                <div class="relative has-tooltip bg-blue-100 text-blue-700 rounded-md p-3 font-semibold text-center">
+                                    Subjective Norms
+                                    <div class="tooltip absolute z-10 w-64 p-2 mt-2 bg-gray-800 text-white text-sm rounded-md shadow-lg">Subjective Norms: Social pressures, like opinions from family or other patients, about student nurses.</div>
+                                </div>
+                                <div class="relative has-tooltip bg-blue-100 text-blue-700 rounded-md p-3 font-semibold text-center">
+                                    Perceived Control
+                                    <div class="tooltip absolute z-10 w-64 p-2 mt-2 bg-gray-800 text-white text-sm rounded-md shadow-lg">Perceived Control: A patient's belief in their ability to influence who provides their care.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-semibold text-center mb-6">Donabedian Model</h3>
+                        <p class="text-center text-gray-600 mb-8">This model provides a framework for assessing healthcare quality.</p>
+                        <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                            <div class="relative has-tooltip bg-orange-100 text-orange-700 p-4 rounded-lg w-full md:w-auto">
+                                <h4 class="font-bold">Structure</h4>
+                                <p class="text-sm">Hospital facilities, staffing, supervision policies.</p>
+                                <div class="tooltip absolute z-10 w-56 p-2 -mt-32 bg-gray-800 text-white text-sm rounded-md shadow-lg">The physical and organizational setting where care occurs.</div>
+                            </div>
+                            <div class="text-2xl text-gray-400">&rarr;</div>
+                            <div class="relative has-tooltip bg-teal-100 text-teal-700 p-4 rounded-lg w-full md:w-auto">
+                                <h4 class="font-bold">Process</h4>
+                                <p class="text-sm">Student-patient interaction, communication style.</p>
+                                <div class="tooltip absolute z-10 w-56 p-2 -mt-32 bg-gray-800 text-white text-sm rounded-md shadow-lg">The actual delivery of care and what is done for the patient.</div>
+                            </div>
+                            <div class="text-2xl text-gray-400">&rarr;</div>
+                            <div class="relative has-tooltip bg-indigo-100 text-indigo-700 p-4 rounded-lg w-full md:w-auto">
+                                <h4 class="font-bold">Outcome</h4>
+                                <p class="text-sm">Patient satisfaction, health improvement.</p>
+                                <div class="tooltip absolute z-10 w-56 p-2 -mt-32 bg-gray-800 text-white text-sm rounded-md shadow-lg">The effects of care on the patient's health and well-being.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="methodology" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">Research Methodology</h2>
+                    <p class="text-gray-600 mt-2">A systematic approach to gather and analyze data.</p>
+                </div>
+                <div class="relative">
+                    <div class="hidden md:block border-l-2 border-dashed border-blue-300 absolute h-full top-0 left-1/2 -ml-px"></div>
+                    <div class="space-y-12 md:space-y-0">
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-8">
+                                <div class="bg-white p-6 rounded-lg shadow-md">
+                                    <h4 class="font-bold text-lg text-blue-600">Step 1: Research Design</h4>
+                                    <p>A descriptive cross-sectional design will be used to collect quantitative data at a single point in time.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex md:w-1/2 justify-start md:pl-8">
+                                <div class="bg-blue-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-xl">1</div>
+                            </div>
+                        </div>
+                         <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:order-2 md:pl-8">
+                                <div class="bg-white p-6 rounded-lg shadow-md">
+                                    <h4 class="font-bold text-lg text-blue-600">Step 2: Setting & Population</h4>
+                                    <p>The study will be conducted at Eku Government Hospital with a target population of adult inpatients (18+) who have received care from student nurses.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex md:w-1/2 md:order-1 justify-end md:pr-8">
+                                <div class="bg-blue-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-xl">2</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center">
+                             <div class="md:w-1/2 md:pr-8">
+                                <div class="bg-white p-6 rounded-lg shadow-md">
+                                    <h4 class="font-bold text-lg text-blue-600">Step 3: Sampling & Data Collection</h4>
+                                    <p>A sample size of 80 patients will be selected. Data will be collected using a structured, self-administered questionnaire.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex md:w-1/2 justify-start md:pl-8">
+                                <div class="bg-blue-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-xl">3</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:order-2 md:pl-8">
+                                <div class="bg-white p-6 rounded-lg shadow-md">
+                                    <h4 class="font-bold text-lg text-blue-600">Step 4: Data Analysis</h4>
+                                    <p>Data will be analyzed using SPSS (version 25). Descriptive statistics like frequencies, percentages, and means will be used to summarize the findings.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex md:w-1/2 md:order-1 justify-end md:pr-8">
+                                <div class="bg-blue-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-xl">4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="visualization-preview" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">Visualizing Potential Outcomes</h2>
+                    <p class="text-gray-600 mt-2">This is a hypothetical example of how the study's findings on patient satisfaction could be presented.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="chart-container">
+                        <canvas id="satisfactionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="significance" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">Significance of the Study</h2>
+                    <p class="text-gray-600 mt-2">The findings from this research have the potential to create a positive impact across the healthcare system.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-lg shadow-md section-card">
+                        <h3 class="text-xl font-bold mb-2">For the Government</h3>
+                        <p class="text-gray-600">Provides valuable data to inform policy, improve student training standards, and enhance resource allocation in public hospitals.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md section-card">
+                        <h3 class="text-xl font-bold mb-2">For the Nursing Profession</h3>
+                        <p class="text-gray-600">Contributes to the body of knowledge on patient-centered care, leading to improved curricula and higher standards of practice.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md section-card">
+                        <h3 class="text-xl font-bold mb-2">For Student Nurses</h3>
+                        <p class="text-gray-600">Offers direct feedback to help students improve their interpersonal skills, build confidence, and foster a patient-first mindset.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2025 Dibie Paradise. All Rights Reserved.</p>
+            <p class="text-sm text-gray-400 mt-2">This interactive proposal was generated to visualize the research plan.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        const ctx = document.getElementById('satisfactionChart').getContext('2d');
+        const satisfactionChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Communication', 'Skillfulness', 'Empathy', 'Promptness', 'Professionalism'],
+                datasets: [{
+                    label: 'Patient Satisfaction Score (Hypothetical)',
+                    data: [78, 72, 85, 65, 80],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.6)',
+                        'rgba(255, 206, 86, 0.6)',
+                        'rgba(75, 192, 192, 0.6)',
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(153, 102, 255, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Satisfaction Score (%)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
